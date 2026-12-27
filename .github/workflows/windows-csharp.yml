@@ -1,0 +1,14 @@
+name: windows-csharp
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  csharp-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build runtime surface (player shape, no UNITY_EDITOR)
+        run: dotnet build Tests/MusicBridge.RuntimeCheck.csproj -c Release
+      - name: Run C# test suite (editor surface)
+        run: dotnet run --project Tests/MusicBridge.Tests.csproj -c Release
